@@ -47,6 +47,7 @@ AUR_PKGS=(
     brave-bin
     tableplus   # GUI database (MySQL, Postgres, SQLite, Redis...), đóng gói lại từ .deb chính thức
     cloudflare-warp-bin   # VPN miễn phí của Cloudflare, vượt chặn của nhà mạng (lệnh warp-cli)
+    visual-studio-code-bin   # VS Code bản chính thức của Microsoft (Marketplace, Settings Sync), lệnh `code`
 )
 
 # ---------------------------------------------------------------------

@@ -198,7 +198,7 @@ git checkout -f -B main origin/main
 |---|---|
 | 1. Kiểm tra mạng | Chưa có mạng thì dừng và nhắc lệnh `nmcli` |
 | 2. pacman | Cài toàn bộ package chính thức (bảng dưới) |
-| 3. yay | Cài `yay` (bản `yay-bin` build sẵn) rồi cài package AUR: `brave-bin`, `tableplus` |
+| 3. yay | Cài `yay` (bản `yay-bin` build sẵn) rồi cài package AUR: `brave-bin`, `tableplus`, `cloudflare-warp-bin`, `visual-studio-code-bin` |
 | 4. Zsh | Cài Oh My Zsh (giữ `.zshrc` của repo), đặt zsh làm shell mặc định |
 | 5. Dotfiles | Symlink `.zshrc`, `.zsh_profile`, `.xprofile`, `~/.local/scripts/*` từ `home/`; copy cấu hình touchpad vào `/etc`. File cũ được đổi tên thành `*.pre-dotconfig` |
 | 6. Dịch vụ | Bật `NetworkManager`, `sddm`, pipewire; đặt git lưu token trong gnome-keyring |
@@ -221,6 +221,7 @@ Package được cài (sửa danh sách ở đầu `install.sh`, biến `PACMAN_
 | Trình duyệt | `firefox` | Trình duyệt thứ hai; mục menu `home/.local/share/applications/firefox.desktop` (`Super+r` → gõ **Firefox**, `browser`, `web`…, có thêm cửa sổ riêng tư) |
 | AUR | `brave-bin` | Trình duyệt |
 | AUR | `tableplus` | GUI quản lý database (xem [mục 9](#9-tableplus-gui-database)) |
+| AUR | `visual-studio-code-bin` | VS Code bản chính thức của Microsoft (Marketplace, Settings Sync). Mở bằng `code .` hoặc `Super+r` → gõ **Visual Studio Code**. Cài tay: `yay -S visual-studio-code-bin` |
 
 > Muốn dùng thêm Hyprland: `sudo pacman -S hyprland hyprlock waybar wofi mako`
 
