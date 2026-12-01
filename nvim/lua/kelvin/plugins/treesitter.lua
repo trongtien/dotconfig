@@ -3,6 +3,7 @@ local parsers = {
     "bash", "c", "css", "go", "html", "javascript", "json", "lua", "markdown",
     "markdown_inline", "python", "query", "rust", "tsx", "typescript", "vim",
     "vimdoc", "yaml",
+    "java", "xml", "groovy", "properties", "sql", -- Java/Spring: pom.xml, build.gradle, application.properties
 }
 
 local ts = require("nvim-treesitter")

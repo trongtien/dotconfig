@@ -210,6 +210,7 @@ Package được cài (sửa danh sách ở đầu `install.sh`, biến `PACMAN_
 | Giao diện | `xorg-server xorg-xrandr xorg-xset i3-wm i3status i3lock xss-lock dex rofi dunst sddm` | i3 (X11), menu ứng dụng, thông báo, màn hình đăng nhập |
 | Dòng lệnh | `kitty tmux zsh fzf ripgrep fd xclip unzip wget git` | Terminal và công cụ |
 | Neovim | `neovim tree-sitter-cli gcc make nodejs npm go` | Editor, build parser treesitter, Mason cài LSP |
+| Java | `jdk-openjdk maven gradle` | Code Java/Spring Boot trong nvim (jdtls cần JDK 21+). Cần JDK cũ cho project: `sudo pacman -S jdk21-openjdk` / `jdk17-openjdk`, đổi mặc định bằng `sudo archlinux-java set java-21-openjdk` |
 | Bun | `bun` | JS runtime + package manager; global bin ở `~/.bun/bin` (đã thêm vào PATH trong `personal/paths`) |
 | Font | `ttf-jetbrains-mono-nerd` | Font có icon cho kitty, i3, neo-tree |
 | Âm thanh | `pipewire pipewire-audio pipewire-pulse wireplumber pavucontrol` | Script `sound` (menu rofi chỉnh âm lượng), `pavucontrol` là mixer GUI |
@@ -250,10 +251,11 @@ Khi vào i3:
 
 Mở `nvim` lần đầu, `vim.pack` (có sẵn trong Neovim 0.12) tự tải toàn bộ plugin theo `nvim-pack-lock.json`, không hỏi. Sau đó:
 - **nvim-treesitter** tự build parser (cần `tree-sitter-cli` + `gcc`).
-- **Mason** tự cài LSP: `lua_ls`, `gopls`, `ts_ls`, `pyright`, `bashls` và formatter: `stylua`, `prettierd`, `ruff`, `shfmt`, `goimports` (cần `nodejs`, `npm`, `go`). Xem tiến độ: `:Mason`.
+- **Mason** tự cài LSP: `lua_ls`, `gopls`, `ts_ls`, `basedpyright`, `bashls`, `lemminx` và formatter: `stylua`, `prettierd`, `ruff`, `shfmt`, `goimports` (cần `nodejs`, `npm`, `go`). Xem tiến độ: `:Mason`.
+- **Java / Spring Boot** (`plugins/java.lua`): mở file `.java` là jdtls tự chạy qua nvim-jdtls (lần đầu mất ~1 phút để tải dependency Maven/Gradle, xem tiến độ góc dưới). Mason tự cài `jdtls`, `java-debug-adapter`, `java-test`, `vscode-spring-boot-tools`, `lemminx` (XML/pom.xml). Có Lombok, gợi ý `application.yml`/`.properties` (spring-boot.nvim, chỉ bật trong project Spring Boot), debug bằng nvim-dap (`plugins/dap.lua`). Lệnh: `:SpringRun` chạy app, `:JdtUpdateConfig` sau khi sửa `pom.xml`/`build.gradle`, `:JdtWipeDataAndRestart` khi jdtls lỗi lạ. Dữ liệu jdtls mỗi project ở `~/.cache/nvim/jdtls/`.
 - **Format khi lưu** (conform): file nào không có formatter thì dùng LSP. `:FormatDisable` tắt (`:FormatDisable!` chỉ buffer hiện tại), `:FormatEnable` bật lại, `:ConformInfo` xem lỗi.
 
-Plugin: rose-pine, telescope, harpoon, treesitter, undotree, fugitive, conform, neo-tree, blink.cmp, lazydev, fidget, mason + lspconfig.
+Plugin: rose-pine, telescope, harpoon, treesitter, undotree, fugitive, conform, neo-tree, blink.cmp, lazydev, fidget, mason + lspconfig, nvim-jdtls, spring-boot.nvim, nvim-dap + nvim-dap-ui.
 
 ```vim
 :lua vim.pack.update()         " cập nhật plugin (mở buffer xem trước, :w để xác nhận)
@@ -400,6 +402,13 @@ curl -s https://www.cloudflare.com/cdn-cgi/trace | grep warp   # warp=on là đa
 | `<leader>vrn` / `<leader>vca` | Đổi tên / code action |
 | `<leader>vrr` / `<leader>vd` | References / xem lỗi |
 | `<leader>y` / `<leader>p` | Copy ra clipboard / dán không mất register |
+| `<leader>co` | Java: organize imports |
+| `<leader>cv` / `<leader>cc` / `<leader>cm` | Java: extract variable / constant / method (method: chọn ở visual) |
+| `<leader>tc` / `<leader>tm` / `<leader>tp` | Java: chạy test class / test method dưới con trỏ / chọn test |
+| `<F5>` | Debug: bắt đầu (chọn main class) / chạy tiếp |
+| `<F10>` / `<F11>` / `<F12>` | Debug: step over / into / out |
+| `<F8>` / `<F7>` | Debug: dừng / bật-tắt giao diện debug |
+| `<leader>b` / `<leader>B` | Debug: đặt/xoá breakpoint / breakpoint có điều kiện |
 | `Enter` / `Ctrl-y` | Completion: chấp nhận gợi ý |
 | `Tab` / `Shift-Tab`, `Ctrl-n` / `Ctrl-p` | Completion: xuống / lên (`Tab` nhảy trong snippet) |
 | `Ctrl-e` / `Ctrl-Space` | Completion: đóng menu / mở menu |
@@ -416,4 +425,5 @@ curl -s https://www.cloudflare.com/cdn-cgi/trace | grep warp   # warp=on là đa
 | Không gõ được tiếng Việt trong kitty | Đăng xuất/đăng nhập lại để `~/.xprofile` có hiệu lực; kiểm tra `fcitx5-remote` trả về số. |
 | Treesitter không highlight | `which tree-sitter gcc`, rồi trong nvim `:TSUpdate`. |
 | LSP không chạy | `:Mason` xem lỗi; thường do thiếu `nodejs`/`npm`/`go`. |
+| Java: không có gợi ý / báo lỗi import sai | `java -version` phải >= 21. Đợi jdtls tải xong dependency; vẫn lỗi thì `:JdtUpdateConfig`, cuối cùng `:JdtWipeDataAndRestart`. Log: `:LspLog`. |
 | `git push` hỏi mật khẩu mãi | Phiên đăng nhập bằng autologin nên keyring bị khoá; tắt autologin hoặc dùng `git config --global credential.helper store`. |

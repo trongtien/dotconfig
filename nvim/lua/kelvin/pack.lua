@@ -42,6 +42,12 @@ vim.pack.add({
     gh("stevearc/oil.nvim"), -- quản lý file kiểu buffer (thêm/sửa/xoá file)
     gh("MeanderingProgrammer/render-markdown.nvim"), -- xem markdown đã render ngay trong buffer
     gh("folke/snacks.nvim"), -- snacks.image: vẽ ảnh + sơ đồ mermaid trong markdown
+    -- Java / Spring Boot (cấu hình ở plugins/java.lua)
+    gh("mfussenegger/nvim-jdtls"), -- jdtls: refactor, organize imports, test, debug
+    gh("JavaHello/spring-boot.nvim"), -- Spring Boot Tools: gợi ý application.yml/properties, bean
+    gh("mfussenegger/nvim-dap"), -- debug (breakpoint, step)
+    gh("nvim-neotest/nvim-nio"), -- cần cho nvim-dap-ui
+    gh("rcarriga/nvim-dap-ui"), -- giao diện debug (biến, stack, console)
 }, { confirm = false }) -- tự cài plugin còn thiếu, không hỏi
 
 require("kelvin.plugins.colors")
@@ -51,6 +57,8 @@ require("kelvin.plugins.harpoon")
 require("kelvin.plugins.misc")
 require("kelvin.plugins.lsp")
 require("kelvin.plugins.format") -- sau lsp: cần mason đã setup
+require("kelvin.plugins.dap")
+require("kelvin.plugins.java") -- sau lsp + dap
 require("kelvin.plugins.neotree")
 require("kelvin.plugins.oil")
 require("kelvin.plugins.multicursor")

@@ -104,9 +104,11 @@ vim.lsp.config("basedpyright", {
 
 -- Server được cài qua Mason và tự bật (vim.lsp.enable)
 require("mason-lspconfig").setup({
-    ensure_installed = { "lua_ls", "gopls", "ts_ls", "basedpyright", "bashls" },
+    -- lemminx: XML (pom.xml)
+    ensure_installed = { "lua_ls", "gopls", "ts_ls", "basedpyright", "bashls", "lemminx" },
     -- pyright cũ có thể vẫn còn trong Mason -> không bật, tránh chạy 2 server Python cùng lúc
-    automatic_enable = { exclude = { "pyright" } },
+    -- jdtls do nvim-jdtls khởi động (plugins/java.lua), bật thêm ở đây sẽ chạy 2 server Java
+    automatic_enable = { exclude = { "pyright", "jdtls" } },
 })
 
 -- Hiển thị lỗi/cảnh báo của LSP:
