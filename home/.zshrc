@@ -23,3 +23,7 @@ newjava() {
   && sed -i 's|<maven.compiler.release>17<|<maven.compiler.release>25<|' "$1/pom.xml" \
   && echo "✅ Đã tạo project '$1' (Java 25) — cd $1 && mvn test"
 }
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"

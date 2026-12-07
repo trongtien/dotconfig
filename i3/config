@@ -29,7 +29,7 @@ gaps inner 0
 gaps outer 0
 
 #                       viền      nền       chữ       indicator child_border
-client.focused          #33ccff   #33ccff   #000000   #00ff99   #33ccff
+client.focused          #6e6a86   #6e6a86   #e0def4   #c4a7e7   #6e6a86
 client.focused_inactive #595959   #595959   #ffffff   #595959   #595959
 client.unfocused        #222222   #222222   #888888   #222222   #222222
 client.urgent           #ff5555   #ff5555   #ffffff   #ff5555   #ff5555
@@ -169,13 +169,14 @@ bindsym XF86AudioPrev  exec --no-startup-id playerctl previous
 # ---------------------------------------------------------------------
 bar {
         status_command i3status
+        font pango:JetBrainsMono Nerd Font Bold 11
         position top
         tray_output primary
         colors {
                 background #1e1e1e
                 statusline #dddddd
                 separator  #555555
-                focused_workspace  #33ccff #33ccff #000000
+                focused_workspace  #44415a #44415a #e0def4
                 active_workspace   #595959 #595959 #ffffff
                 inactive_workspace #1e1e1e #1e1e1e #888888
                 urgent_workspace   #ff5555 #ff5555 #ffffff
