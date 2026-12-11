@@ -1,4 +1,0 @@
-
-[Default Applications]
-x-scheme-handler/claude-cli=claude-code-url-handler.desktop
-inode/directory=thunar.desktop
