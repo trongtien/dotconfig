@@ -20,6 +20,8 @@ PACMAN_PKGS=(
     neovim tree-sitter-cli gcc make nodejs npm go
     # Java / Spring Boot (jdtls trong nvim cần JDK 21+)
     jdk-openjdk maven gradle
+    # Rust (rustup quản lý toolchain; rust-analyzer/clippy/rustfmt cài ở bước dưới)
+    rustup
     # JS runtime + package manager (bun)
     bun
     # Vẽ ảnh/sơ đồ mermaid trong nvim (snacks.image)
@@ -74,6 +76,10 @@ ok "Có mạng"
 step "2/6 Cài package chính thức (pacman)"
 run sudo pacman -Syu --needed --noconfirm "${PACMAN_PKGS[@]}"
 ok "${#PACMAN_PKGS[@]} package"
+
+# Rust toolchain stable + component cho nvim (rustaceanvim cần rust-analyzer cùng bản toolchain)
+run rustup default stable
+run rustup component add rust-analyzer rust-src clippy rustfmt
 
 # mmdc: vẽ sơ đồ ```mermaid``` trong markdown (nvim snacks.image), cài vào ~/.local không cần sudo
 if ! command -v mmdc >/dev/null; then

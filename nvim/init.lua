@@ -301,6 +301,7 @@ do
 			{ "<leader>t", group = "[T]oggle" },
 			{ "<leader>h", group = "Git [H]unk", mode = { "n", "v" } }, -- Enable gitsigns recommended keymaps first
 			{ "gr", group = "LSP Actions", mode = { "n" } },
+			{ "<leader>r", group = "[R]ust" },
 		},
 	})
 
@@ -648,6 +649,7 @@ do
 		"bashls",
 		"lemminx",
 		"jdtls",
+		"codelldb", -- debug Rust/C/C++ (rustaceanvim tự tìm)
 	})
 
 	require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
@@ -679,6 +681,7 @@ do
 		},
 		formatters_by_ft = {
 			java = { "google-java-format" },
+			rust = { "rustfmt", lsp_format = "fallback" },
 			lua = { "stylua" },
 			python = { "ruff_format" },
 			javascript = { "prettier" },
@@ -787,6 +790,7 @@ do
 		"python",
 		"query",
 		"rust",
+		"toml", -- Cargo.toml
 		"tsx",
 		"typescript",
 		"yaml",
@@ -1267,3 +1271,4 @@ do
 end
 
 require("plugins.java")
+require("plugins.rust")
